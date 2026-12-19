@@ -1,0 +1,5 @@
+# MetaEditor saves sources as UTF-16 by default; treat them as text for diffs
+*.mq5 text diff
+*.mqh text diff
+*.set text
+*.ex5 binary

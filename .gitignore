@@ -1,0 +1,19 @@
+# Compiled MQL5 binaries
+*.ex5
+*.ex4
+# MetaEditor / terminal artifacts
+*.log
+*.dat
+*.tmp
+*.bak
+Tester/
+Logs/
+# Optimization caches & reports (keep curated ones in docs/backtests)
+*.opt
+*.xml
+!docs/backtests/*.xml
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

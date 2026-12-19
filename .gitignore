@@ -8,10 +8,9 @@
 *.bak
 Tester/
 Logs/
-# Optimization caches & reports (keep curated ones in docs/backtests)
+# Optimization caches & reports
 *.opt
 *.xml
-!docs/backtests/*.xml
 # OS / IDE
 .DS_Store
 Thumbs.db

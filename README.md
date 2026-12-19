@@ -13,11 +13,8 @@ Custom **Expert Advisors (EAs)**, **indicators** and **scripts** for **MetaTrade
 ```text
 Forex-MT5/
 ├── Experts/        # Expert Advisors (.mq5)
-├── Indicators/     # Custom indicators (.mq5 + compiled .ex5)
-├── Include/        # Shared libraries (.mqh): risk, trade, utils
-├── Scripts/        # One-off scripts (.mq5)
-├── Presets/        # Optimized input sets (.set)
-└── docs/backtests/ # Strategy Tester reports & screenshots
+├── Indicators/     # Compiled indicators (.ex5), ready to use
+└── Scripts/        # Source code (.mq5)
 ```
 
 ## Contents
@@ -29,7 +26,7 @@ Forex-MT5/
 | [SP2L_Strategy](#sp2l_strategy) | SP2L price-action setup detector (BUY + mirrored SELL) with entry, SL, TP1 and second entry ("2X") | Signals + levels + dashboard | No (closed bars only) |
 | [Sessions_Levels_FVG](#sessions_levels_fvg) | ICT key levels: PWH/PWL, PDH/PDL, Asia, London, NY pre-market, previous NY close, NY-open line and first NY-session M1 FVG | Chart objects | Forming levels update live (dotted) |
 
-Each indicator ships as source (`.mq5`) and a compiled build (`.ex5`) in `Indicators/`.
+Each indicator ships as a compiled build in `Indicators/` (`.ex5`) and its source code in `Scripts/` (`.mq5`).
 
 ### Expert Advisors
 _Coming soon._
@@ -86,28 +83,18 @@ Draws the reference levels ICT-style traders mark by hand, for the last `Lookbac
 ## Installation
 
 1. In MetaTrader 5 open **File → Open Data Folder**.
-2. Copy the folders into `MQL5/`:
-   - `Experts/*` → `MQL5/Experts/`
-   - `Indicators/*` → `MQL5/Indicators/`
-   - `Include/*` → `MQL5/Include/`
-   - `Scripts/*` → `MQL5/Scripts/`
-   - `Presets/*` → `MQL5/Presets/`
-3. Open MetaEditor (F4) and compile (F7), or restart the terminal.
-4. Drag the EA/indicator onto a chart and enable **Algo Trading**.
+2. Copy the compiled indicators from `Indicators/*.ex5` to `MQL5/Indicators/`.
+3. Restart the terminal (or right-click **Navigator → Refresh**).
+4. Drag the indicator onto a chart and set `ServerUTCOffsetHours` to your broker's offset from UTC.
 
-## Backtesting
-
-- Use **Strategy Tester** (Ctrl+R) with *Every tick based on real ticks*.
-- Load the matching `.set` file from `Presets/`.
-- Save reports and equity-curve screenshots to `docs/backtests/<EA-name>/`.
+**Build from source:** copy the `.mq5` file from `Scripts/` into `MQL5/Indicators/` (they are indicators, not scripts), open it in MetaEditor (F4) and compile (F7).
 
 ## Coding conventions
 
 - One EA / indicator per file, file name = product name (e.g. `PinBar_EA.mq5`).
 - Inputs grouped with `input group` and documented with comments.
-- Shared logic (lot sizing, trade management) lives in `Include/`.
 - Every release is tagged `vMAJOR.MINOR.PATCH`; changes go in `CHANGELOG.md`.
-- Each product ships as `.mq5` source plus a compiled `.ex5` build.
+- Each product ships as `.mq5` source in `Scripts/` plus a compiled `.ex5` build in `Indicators/`.
 
 ---
 
@@ -123,9 +110,9 @@ Draws the reference levels ICT-style traders mark by hand, for the last `Lookbac
 
 ### نصب
 ۱. در متاتریدر ۵ از منوی **File ← Open Data Folder** پوشه داده را باز کنید.
-۲. محتوای پوشه‌های Experts، Indicators، Include، Scripts و Presets را در پوشه‌های هم‌نام داخل `MQL5` کپی کنید.
-۳. در MetaEditor (کلید F4) فایل‌ها را کامپایل کنید (F7).
-۴. اکسپرت یا اندیکاتور را روی چارت بکشید و **Algo Trading** را فعال کنید.
+۲. فایل‌های `ex5` پوشه `Indicators` را در `MQL5/Indicators` کپی کنید و ترمینال را ری‌استارت کنید.
+۳. اندیکاتور را روی چارت بکشید و `ServerUTCOffsetHours` را برابر اختلاف ساعت بروکر با UTC بگذارید.
+۴. برای ویرایش یا کامپایل دوباره، فایل `mq5` را از پوشه `Scripts` در `MQL5/Indicators` بگذارید و در MetaEditor کامپایل کنید (F7).
 
 ### هشدار ریسک
 معاملات فارکس با اهرم ریسک بالایی دارد. محتوای این مخزن صرفاً آموزشی و پژوهشی است؛ هر اکسپرت را ابتدا روی حساب دمو آزمایش کنید.

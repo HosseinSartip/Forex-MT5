@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Removed `Include/`, `Presets/` and `docs/backtests/`; indicator sources live in `Scripts/`, compiled builds in `Indicators/`.
 
 ## [1.0.0] - 2026-12-19
 ### Added

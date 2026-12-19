@@ -1,5 +1,5 @@
 # Compiled MQL5 binaries
-*.ex5
+# *.ex5  (compiled builds are committed on purpose)
 *.ex4
 # MetaEditor / terminal artifacts
 *.log

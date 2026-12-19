@@ -113,7 +113,7 @@ Draws the reference levels ICT-style traders mark by hand, for the last `Lookbac
 
 <div dir="rtl">
 
-## معرفی (فارسی)
+## معرفی
 
 این مخزن شامل **اکسپرت‌ها (EA)**، **اندیکاتورها** و **اسکریپت‌های** اختصاصی برای **متاتریدر ۵** به زبان **MQL5** برای معاملات الگوریتمی فارکس است.
 
